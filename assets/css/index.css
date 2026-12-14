@@ -337,3 +337,53 @@ body {
         display: none;
     }
 }
+
+/* ---- Mobile layout fixes (add below your existing @media rule) ---- */
+@media (max-width: 640px) {
+    .header-inner {
+        flex-wrap: wrap;
+        gap: 16px;
+        min-height: 72px;
+    }
+
+    .site-nav {
+        gap: 16px;
+    }
+
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        position: relative;   /* anchor the absolutely-positioned stars */
+        min-height: 0;
+        padding: 32px 0;
+    }
+
+    .hero-title {
+        letter-spacing: -0.03em;
+        font-size: clamp(2.6rem, 14vw, 3.6rem);
+        line-height: 1;
+    }
+
+    .hero-note {
+        max-width: 100%;
+        font-size: 1rem;
+    }
+
+    /* keep stars from landing on text or off-screen */
+    .star-one   { top: 12px;  right: 16px;  font-size: 0.9rem; }
+    .star-two   { top: 40%;   right: 8px;   font-size: 0.55rem; }
+    .star-three { bottom: 12px; left: auto; right: 22%; font-size: 0.7rem; }
+    .star-four  { top: 20px;  left: 8px;    font-size: 0.5rem; }
+
+    .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 24px 0;
+    }
+
+    .footer-meta {
+        text-align: left;
+    }
+}
