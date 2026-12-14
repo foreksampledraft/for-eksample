@@ -7,22 +7,11 @@
     <link rel="icon" type="image/svg+xml" href="assets/imgs/logo.svg">
     <link rel="stylesheet" href="tufte.css">
     <link rel="stylesheet" href="assets/css/index.css">
-    <style>
-        .hero-title {
-            display: block;
-            width: 100%;
-            font-weight: normal;
-            font-style: normal;
-            letter-spacing: 0.06em;
-            margin: 2rem 0 0 0;
-        }
-        .hero-note {
-            display: block;
-            width: 100%;
-            font-style: italic;
-            margin: 1rem 0 0 0;
-        }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fasthand&display=swap" rel="stylesheet">
+    <link href="https://fonts.cdnfonts.com/css/fast-hand" rel="stylesheet">
 </head>
 <body>
     <header class="site-header">
@@ -50,27 +39,34 @@
             <span class="star star-three" aria-hidden="true">✦</span>
             <span class="star star-four" aria-hidden="true">✦</span>
 
-            <h1 class="hero-title">For Eksample</h1>
+            <h1 class="hero-title">For <span class="ek">ek</span>sample</h1>
             <p class="hero-note">
-                A critical interdisciplinary forum for thinking across politics, culture, technology and everyday life.
+                A critical interdisciplinary forum for thinking across politics, culture and
             </p>
         </section>
 
         <section class="page-shell issues" id="issues" aria-labelledby="issues-title">
-            <div class="section-heading">
-                <h2 id="issues-title">Issues</h2>
-                <div class="section-index" aria-label="Issue 01 palette">
-                    <span>01</span>
-                    <span class="issue-swatch swatch-black" aria-hidden="true"></span>
-                    <span class="issue-swatch swatch-white" aria-hidden="true"></span>
-                    <span class="issue-swatch swatch-blue" aria-hidden="true"></span>
-                </div>
+            <div class="issues-rule" role="separator">
+                <span class="issues-rule-line"></span>
+                <span class="issues-rule-label" id="issues-title">mag-roll</span>
+                <span class="issues-rule-line"></span>
+            </div>
+
+            <div class="issue-entry">
+                <span class="issue-entry-label">ISSUE 01</span>
             </div>
 
             <a class="issue-card" href="issue1.html" aria-label="Read Issue 01">
                 <figure class="issue-cover">
                     <img src="assets/imgs/banner.jpeg" alt="Issue 01 cover">
-                    <figcaption>Issue 01</figcaption>
+                    <figcaption>
+                        <span class="caption-text">surveillance</span>
+                        <span class="caption-swatches">
+                            [<span class="issue-swatch swatch-black" aria-hidden="true"></span>
+                            <span class="issue-swatch swatch-white" aria-hidden="true"></span>
+                            <span class="issue-swatch swatch-blue" aria-hidden="true"></span>]
+                        </span>
+                    </figcaption>
                 </figure>
             </a>
         </section>
@@ -88,5 +84,45 @@
             </nav>
         </div>
     </footer>
+
+    <script>
+    (function () {
+        function fitTitle() {
+            var banner = document.querySelector('.page-banner img');
+            var title = document.querySelector('.hero-title');
+            if (!banner || !title) return;
+
+            if (window.matchMedia('(max-width: 640px)').matches) {
+                title.style.letterSpacing = '';
+                return;
+            }
+
+            var target = banner.getBoundingClientRect().width;
+            if (!target) return;
+
+            title.style.letterSpacing = '0px';
+            var natural = title.getBoundingClientRect().width;
+            if (!natural) return;
+
+            var chars = title.textContent.length;
+            if (chars < 2) return;
+
+            var extra = (target - natural) / (chars - 1);
+
+            if (extra < 0) {
+                title.style.letterSpacing = '0px';
+                return;
+            }
+
+            title.style.letterSpacing = extra + 'px';
+        }
+
+        window.addEventListener('load', fitTitle);
+        window.addEventListener('resize', fitTitle);
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(fitTitle);
+        }
+    })();
+    </script>
 </body>
 </html>
