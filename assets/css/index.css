@@ -1,0 +1,332 @@
+/* Uses the ET Book fonts loaded from tufte.css. */
+
+:root {
+    --ink: #f4f1ff;
+    --lavender: #bdb4ff;
+    --night: #1b2034;
+    --night-soft: #242943;
+    --line: rgba(189, 180, 255, 0.22);
+    --red: #ff0000;
+
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--night);
+    color: var(--ink);
+    font-family: "et-book", Palatino, "Palatino Linotype", Georgia, serif;
+}
+
+.page-shell {
+    width: min(1120px, calc(100% - 48px));
+    margin: 0 auto;
+}
+
+.site-header {
+    border-bottom: 0;
+}
+
+.header-inner {
+    min-height: 92px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.brand-logo {
+    width: 26px;
+    height: 34px;
+    object-fit: contain;
+}
+
+.brand-name,
+.hero-title,
+.section-heading h2,
+.issue-cover figcaption,
+.section-index,
+.footer-meta,
+.footer-mark,
+.hero-note,
+.star,
+.site-nav a,
+.footer-nav a {
+    font-family: "et-book", Palatino, "Palatino Linotype", Georgia, serif;
+}
+
+.brand-name {
+    display: inline;
+    font-size: 1.8rem;
+}
+
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.site-nav a {
+    color: var(--ink);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    text-transform: lowercase;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+    color: var(--lavender);
+}
+
+.hero {
+    display: flex;
+    align-items: center;
+    min-height: 220px;
+    padding: 40px 0;
+}
+
+.hero-title {
+    max-width: 900px;
+    margin: 0;
+    font-size: clamp(3.7rem, 18vw, 6rem);
+    line-height: 0.92;
+    letter-spacing: -0.09em;
+    font-weight: 500;
+}
+
+.hero-title span {
+    display: block;
+}
+
+.hero-note {
+    max-width: 520px;
+    margin: 0;
+    color: var(--ink);
+    font-family: "et-book", Palatino, "Palatino Linotype", Georgia, serif;
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.star {
+    position: absolute;
+    color: var(--lavender);
+    line-height: 1;
+    user-select: none;
+}
+
+.star-one {
+    top: 58px;
+    right: 28%;
+    font-size: 1.15rem;
+}
+
+.star-two {
+    top: 34%;
+    right: 8%;
+    font-size: 0.62rem;
+}
+
+.star-three {
+    bottom: 45px;
+    left: 48%;
+    font-size: 0.82rem;
+}
+
+.star-four {
+    top: 150px;
+    left: 5%;
+    font-size: 0.52rem;
+}
+
+.issues {
+    padding: 48px 0 96px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.section-heading h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: normal;
+    text-transform: lowercase;
+}
+
+.section-index {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--lavender);
+    font-size: 0.9rem;
+}
+
+.issue-card {
+    display: block;
+    width: min(520px, 100%);
+    text-decoration: none;
+    color: var(--ink);
+}
+
+.issue-cover {
+    margin: 0;
+    border: 2px solid var(--lavender);
+    background: transparent;
+}
+
+.issue-cover img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    display: block;
+    object-fit: cover;
+}
+
+.issue-cover figcaption {
+    padding: 14px 16px;
+    border-top: 1px dashed var(--lavender);
+    color: var(--lavender);
+    font-size: 1rem;
+    text-transform: lowercase;
+}
+
+.site-footer {
+    border-top: 1px dashed var(--lavender);
+}
+
+.footer-inner {
+    min-height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 20px;
+    padding: 32px 0;
+}
+
+.footer-mark {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--ink);
+    font-size: 0.82rem;
+}
+
+.footer-logo {
+    width: 32px;
+    height: 42px;
+    object-fit: contain;
+    flex: 0 0 auto;
+}
+
+.footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+}
+
+.footer-nav a {
+    color: var(--ink);
+    font-size: 0.78rem;
+    text-decoration: none;
+    text-transform: lowercase;
+}
+
+.footer-nav a:hover {
+    color: var(--lavender);
+}
+
+.footer-meta {
+    justify-self: end;
+    margin: 0;
+    color: rgba(244, 241, 255, 0.55);
+    font-size: 0.68rem;
+    line-height: 1.7;
+    text-align: right;
+}
+
+.issue-swatch {
+    width: 11px;
+    height: 11px;
+    display: inline-block;
+    border: 1px solid rgba(244, 241, 255, 0.75);
+}
+
+.swatch-black {
+    background: #000000;
+}
+
+.swatch-white {
+    background: #ffffff;
+}
+
+.swatch-blue {
+    background: #0100d7;
+}
+
+.page-banner {
+    margin-top: 32px;
+    margin-bottom: 0;
+}
+
+.page-banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+
+.page-banner {
+    position: relative;
+    display: block;
+    margin: 32px auto 0;
+    line-height: 0;
+}
+
+.page-banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.page-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    --gap: 12px;                       /* width of the empty gutter */
+    --bg: var(--night);               /* gutter color = page background */
+
+    /* 6 columns: gutter | cell | gutter | cell ... | gutter */
+    background-image:
+        linear-gradient(to right, var(--bg) var(--gap), transparent var(--gap)),
+        linear-gradient(to bottom, var(--bg) var(--gap), transparent var(--gap));
+    background-size:
+        calc((100% - 5 * var(--gap)) / 2 + var(--gap)) 100%,
+        100% calc((100% - 5 * var(--gap)) / 2 + var(--gap));
+    background-repeat: repeat;
+    background-position: 0 0;
+}
+

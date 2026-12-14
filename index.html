@@ -4,76 +4,89 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>For Eksample</title>
-<link rel="icon" type="image/x-icon" href="assets/imgs/logo.svg">
+    <link rel="icon" type="image/svg+xml" href="assets/imgs/logo.svg">
     <link rel="stylesheet" href="tufte.css">
-    <link rel="stylesheet" href="assets/css/custom.css">
+    <link rel="stylesheet" href="assets/css/index.css">
+    <style>
+        .hero-title {
+            display: block;
+            width: 100%;
+            font-weight: normal;
+            font-style: normal;
+            letter-spacing: 0.06em;
+            margin: 2rem 0 0 0;
+        }
+        .hero-note {
+            display: block;
+            width: 100%;
+            font-style: italic;
+            margin: 1rem 0 0 0;
+        }
+    </style>
 </head>
 <body>
-    <img src="assets/imgs/ban.jpeg"
-     alt="For Eksample"
-     class="banner-image">
-    <h1 class="heading">
-    For Eksample
-</h1>
-
-    <p class="subtitle">
-        A Critical Interdisciplinary Forum
-    </p>
-
-    <p>
-        <a href="index.html">Home</a> ·
-        <a href="about.html">About</a> ·
-        <a href="#issues">Issues</a>
-    </p>
-
-<article>
- 
-
-    <section id="issues">
-
-        <h2>Issues</h2>
-
-        <figure>
-            <a href="issue1.html">
-              <img src="assets/imgs/banner.jpeg"
-     class="issue-cover"
-     alt="Issue 01 Cover">
+    <header class="site-header">
+        <div class="page-shell header-inner">
+            <a class="brand" href="index.html" aria-label="For Eksample home">
+                <img class="brand-logo" src="assets/imgs/logo.svg" alt="">
             </a>
-        </figure>
 
-        <h3>
-            <a href="issue1.html">
-                Issue 01 · Surveillance
+            <nav class="site-nav" aria-label="Primary navigation">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="#issues">Issues</a>
+            </nav>
+        </div>
+    </header>
+
+    <figure class="page-banner page-shell">
+        <img src="assets/imgs/banner.png" alt="For Eksample">
+    </figure>
+
+    <main>
+        <section class="page-shell hero" aria-label="For Eksample introduction">
+            <span class="star star-one" aria-hidden="true">✦</span>
+            <span class="star star-two" aria-hidden="true">✦</span>
+            <span class="star star-three" aria-hidden="true">✦</span>
+            <span class="star star-four" aria-hidden="true">✦</span>
+
+            <h1 class="hero-title">For Eksample</h1>
+            <p class="hero-note">
+                A critical interdisciplinary forum for thinking across politics, culture, technology and everyday life.
+            </p>
+        </section>
+
+        <section class="page-shell issues" id="issues" aria-labelledby="issues-title">
+            <div class="section-heading">
+                <h2 id="issues-title">Issues</h2>
+                <div class="section-index" aria-label="Issue 01 palette">
+                    <span>01</span>
+                    <span class="issue-swatch swatch-black" aria-hidden="true"></span>
+                    <span class="issue-swatch swatch-white" aria-hidden="true"></span>
+                    <span class="issue-swatch swatch-blue" aria-hidden="true"></span>
+                </div>
+            </div>
+
+            <a class="issue-card" href="issue1.html" aria-label="Read Issue 01">
+                <figure class="issue-cover">
+                    <img src="assets/imgs/banner.jpeg" alt="Issue 01 cover">
+                    <figcaption>Issue 01</figcaption>
+                </figure>
             </a>
-        </h3>
+        </section>
+    </main>
 
-        <p>
-            Essays, reflections and notes on surveillance, cloud capital, opacity,
-            religion, politics and contemporary forms of power.
-        </p>
+    <footer class="site-footer">
+        <div class="page-shell footer-inner">
+            <img class="footer-logo" src="assets/imgs/logo.svg" alt="For Eksample">
 
-    </section>
-
-    
-
-</article>
-<footer class="site-footer">
-     <img src="assets/imgs/logo.jpg" alt="For Eksample logo" class="footer-logo">
-
-    <nav class="footer-nav">
-        <a href="index.html">Home</a>
-        <a href="#issues">Issues</a>
-        <a href="about.html">About</a>
-        <a href="https://instagram.com/foreksample">Instagram</a>
-
-      
-    </nav>
-
-    <p class="footer-meta">
-        For Eksample · 2026
-    </p>
-
-</footer>
-
+            <nav class="footer-nav" aria-label="Footer navigation">
+                <a href="index.html">Home</a>
+                <a href="#issues">Issues</a>
+                <a href="about.html">About</a>
+                <a href="https://instagram.com/foreksample" rel="noopener">Instagram</a>
+            </nav>
+        </div>
+    </footer>
 </body>
 </html>
