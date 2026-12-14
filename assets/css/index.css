@@ -310,16 +310,17 @@ body {
     height: auto;
 }
 
+
+
 .page-banner::after {
     content: "";
     position: absolute;
     inset: 0;
     pointer-events: none;
 
-    --gap: 12px;                       /* width of the empty gutter */
-    --bg: var(--night);               /* gutter color = page background */
+    --gap: 12px;
+    --bg: var(--night);
 
-    /* 6 columns: gutter | cell | gutter | cell ... | gutter */
     background-image:
         linear-gradient(to right, var(--bg) var(--gap), transparent var(--gap)),
         linear-gradient(to bottom, var(--bg) var(--gap), transparent var(--gap));
@@ -330,3 +331,9 @@ body {
     background-position: 0 0;
 }
 
+/* Mobile: drop the grid overlay entirely so the banner reads cleanly */
+@media (max-width: 640px) {
+    .page-banner::after {
+        display: none;
+    }
+}
