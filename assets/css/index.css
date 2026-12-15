@@ -385,6 +385,8 @@ body {
 .footer-nav a {
     color: var(--ink);
     font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
     text-decoration: none;
     text-transform: lowercase;
 }
@@ -443,9 +445,21 @@ body {
 
     .footer-inner {
         flex-direction: column;
-        align-items: flex-start;
-        gap: 16px;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        min-height: 0;
         padding: 24px 0;
+    }
+
+    .footer-nav {
+        justify-content: center;
+    }
+
+    .footer-logo {
+        width: 20px;
+        height: auto;
+        margin: 0 auto;
     }
 
     .footer-meta {
